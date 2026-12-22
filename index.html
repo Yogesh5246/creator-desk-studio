@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A simple workspace for planning YouTube videos.">
+  <title>CreatorDesk Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CreatorDesk home"><span class="brand-mark">C</span> CreatorDesk <span class="brand-light">Studio</span></a>
+    <span class="local-badge"><i></i> Saved locally</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR CREATOR WORKSPACE</p>
+        <h1>Make your next video<br><span>easier to publish.</span></h1>
+        <p class="hero-copy">Plan the idea, shape the title, and prepare your description — all in one focused space.</p>
+      </div>
+      <div class="hero-note"><span>✦</span><p>One idea at a time.<br><b>Make it worth the click.</b></p></div>
+    </section>
+
+    <section class="workspace">
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab active" data-tab="planner">Video planner</button>
+        <button class="tab" data-tab="description">Description builder</button>
+        <button class="tab" data-tab="library">Idea library <span id="saved-count">0</span></button>
+      </nav>
+
+      <section class="panel active" id="planner">
+        <div class="section-heading"><div><p class="eyebrow">01 / START WITH THE IDEA</p><h2>Video planner</h2></div><span class="step">PLAN</span></div>
+        <div class="field-grid">
+          <label>Video topic<input id="topic" placeholder="e.g. Best free AI tools for students"></label>
+          <label>Video format<select id="format"><option value="tutorial">How-to tutorial</option><option value="list">Top tools / list</option><option value="review">Honest review</option><option value="explainer">Explainer</option><option value="short">YouTube Short</option></select></label>
+          <label class="full">Main keyword<input id="keyword" placeholder="e.g. free AI tools"></label>
+        </div>
+        <div class="actions"><button class="button primary" id="generate-titles">Generate title ideas <span>↗</span></button></div>
+        <div class="result-head"><h3>Title ideas</h3><span class="hint">Choose one and edit it freely</span></div>
+        <div id="title-results" class="title-list empty-state">Your title ideas will appear here.</div>
+        <div class="field-grid tag-fields">
+          <label>Extra keywords <input id="extra-keywords" placeholder="chatgpt, android, productivity"></label>
+          <div class="tag-action"><button class="button secondary" id="generate-tags">Suggest tags</button></div>
+        </div>
+        <div id="tag-results" class="tag-list"></div>
+        <div class="actions save-row"><button class="button primary" id="save-idea">Save this idea</button><span id="save-status" class="hint" role="status"></span></div>
+      </section>
+
+      <section class="panel" id="description">
+        <div class="section-heading"><div><p class="eyebrow">02 / PREPARE TO PUBLISH</p><h2>Description builder</h2></div><span class="step">WRITE</span></div>
+        <div class="field-grid">
+          <label class="full">Selected video title<input id="desc-title" placeholder="Paste or write your video title"></label>
+          <label class="full">What viewers will learn<textarea id="key-points" rows="4" placeholder="Write 2–4 points, one per line"></textarea></label>
+          <label>Channel name (optional)<input id="channel" placeholder="Your channel name"></label>
+          <label>Call to action<input id="cta" value="Like, share and subscribe for more videos."></label>
+        </div>
+        <div class="actions"><button class="button primary" id="build-description">Build description</button></div>
+        <label class="output-label" for="description-output">Your description</label>
+        <textarea id="description-output" class="output" rows="11" placeholder="Your description will be created here. You can edit it before copying."></textarea>
+        <div class="actions"><button class="button secondary" id="copy-description">Copy description</button><span id="copy-status" class="hint" role="status"></span></div>
+      </section>
+
+      <section class="panel" id="library">
+        <div class="section-heading"><div><p class="eyebrow">03 / KEEP YOUR IDEAS</p><h2>Idea library</h2></div><span class="step">SAVED</span></div>
+        <div id="library-list" class="library-list"></div>
+        <p class="hint privacy-note">Ideas are stored in this browser only. Clearing browser data may remove them.</p>
+      </section>
+    </section>
+    <footer><span>CreatorDesk Studio</span><span>Built for a more organised creator workflow.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
